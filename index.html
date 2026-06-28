@@ -1,0 +1,1711 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Glam Luxe Studio — Luxury Aesthetic Clinic, Lahore</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Jost:wght@200;300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --obsidian: #0A0A0A;
+    --deep: #141210;
+    --taupe: #1E1A17;
+    --gold: #C9A96E;
+    --gold-light: #E2C98A;
+    --gold-pale: #F0E2C4;
+    --blush: #D4A8A8;
+    --blush-light: #EDD5D5;
+    --ivory: #F7F3EE;
+    --ivory-dim: #EDE8E1;
+    --text-muted: #7A6E65;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--obsidian);
+    color: var(--ivory);
+    font-family: 'Jost', sans-serif;
+    font-weight: 300;
+    overflow-x: hidden;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 22px 48px;
+    background: linear-gradient(180deg, rgba(10,10,10,0.95) 0%, transparent 100%);
+    backdrop-filter: blur(4px);
+    transition: background 0.3s;
+  }
+  nav.scrolled { background: rgba(10,10,10,0.97); }
+
+  .nav-logo {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.35rem;
+    font-weight: 400;
+    letter-spacing: 0.25em;
+    color: var(--gold);
+    text-transform: uppercase;
+    text-decoration: none;
+  }
+
+  .nav-links {
+    display: flex;
+    gap: 36px;
+    list-style: none;
+  }
+  .nav-links a {
+    color: var(--ivory-dim);
+    text-decoration: none;
+    font-size: 0.7rem;
+    font-weight: 400;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    transition: color 0.3s;
+  }
+  .nav-links a:hover { color: var(--gold); }
+
+  .nav-cta {
+    background: transparent;
+    border: 1px solid var(--gold);
+    color: var(--gold);
+    padding: 9px 24px;
+    font-family: 'Jost', sans-serif;
+    font-size: 0.65rem;
+    font-weight: 400;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: all 0.3s;
+    text-decoration: none;
+  }
+  .nav-cta:hover {
+    background: var(--gold);
+    color: var(--obsidian);
+  }
+
+  /* ── HERO ── */
+  #hero {
+    min-height: 100vh;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero-left {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 140px 64px 80px 80px;
+    position: relative;
+    z-index: 2;
+  }
+
+  .hero-eyebrow {
+    font-family: 'Jost', sans-serif;
+    font-size: 0.62rem;
+    font-weight: 400;
+    letter-spacing: 0.35em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 28px;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+  }
+  .hero-eyebrow::before {
+    content: '';
+    display: block;
+    width: 40px;
+    height: 1px;
+    background: var(--gold);
+  }
+
+  .hero-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(3.5rem, 5.5vw, 6rem);
+    font-weight: 300;
+    line-height: 1.05;
+    letter-spacing: -0.01em;
+    margin-bottom: 32px;
+  }
+  .hero-title em {
+    font-style: italic;
+    color: var(--gold);
+  }
+
+  .hero-desc {
+    font-size: 0.85rem;
+    font-weight: 300;
+    line-height: 1.9;
+    color: var(--text-muted);
+    max-width: 400px;
+    margin-bottom: 52px;
+    letter-spacing: 0.03em;
+  }
+
+  .hero-actions {
+    display: flex;
+    gap: 20px;
+    align-items: center;
+  }
+
+  .btn-primary {
+    background: var(--gold);
+    color: var(--obsidian);
+    border: none;
+    padding: 16px 40px;
+    font-family: 'Jost', sans-serif;
+    font-size: 0.65rem;
+    font-weight: 500;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    cursor: pointer;
+    text-decoration: none;
+    transition: all 0.3s;
+    display: inline-block;
+  }
+  .btn-primary:hover {
+    background: var(--gold-light);
+    transform: translateY(-1px);
+  }
+
+  .btn-ghost {
+    color: var(--ivory-dim);
+    font-size: 0.65rem;
+    font-weight: 400;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    text-decoration: none;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    transition: color 0.3s;
+  }
+  .btn-ghost::after {
+    content: '→';
+    transition: transform 0.3s;
+  }
+  .btn-ghost:hover { color: var(--gold); }
+  .btn-ghost:hover::after { transform: translateX(4px); }
+
+  .hero-right {
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero-image-wrap {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg, #1a1208 0%, #2a1f14 40%, #1a0d0d 100%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  /* Decorative canvas with CSS */
+  .hero-visual {
+    width: 100%;
+    height: 100%;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero-gradient-orb {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(80px);
+    opacity: 0.35;
+  }
+  .orb-1 {
+    width: 500px; height: 500px;
+    background: radial-gradient(circle, var(--gold) 0%, transparent 70%);
+    top: -100px; right: -100px;
+    animation: floatOrb 8s ease-in-out infinite;
+  }
+  .orb-2 {
+    width: 300px; height: 300px;
+    background: radial-gradient(circle, var(--blush) 0%, transparent 70%);
+    bottom: 50px; left: 50px;
+    animation: floatOrb 10s ease-in-out infinite reverse;
+  }
+  .orb-3 {
+    width: 200px; height: 200px;
+    background: radial-gradient(circle, #d4956a 0%, transparent 70%);
+    top: 50%; left: 40%;
+    animation: floatOrb 12s ease-in-out infinite 2s;
+  }
+
+  @keyframes floatOrb {
+    0%, 100% { transform: translate(0, 0) scale(1); }
+    33% { transform: translate(30px, -20px) scale(1.05); }
+    66% { transform: translate(-20px, 30px) scale(0.95); }
+  }
+
+  .hero-clinic-card {
+    position: absolute;
+    bottom: 60px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: rgba(10,10,10,0.7);
+    backdrop-filter: blur(20px);
+    border: 1px solid rgba(201,169,110,0.2);
+    padding: 24px 32px;
+    width: 280px;
+    z-index: 3;
+  }
+
+  .clinic-rating {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 2.5rem;
+    font-weight: 300;
+    color: var(--gold);
+    line-height: 1;
+    margin-bottom: 4px;
+  }
+  .clinic-stars {
+    color: var(--gold);
+    font-size: 0.75rem;
+    letter-spacing: 3px;
+    margin-bottom: 8px;
+  }
+  .clinic-reviews {
+    font-size: 0.65rem;
+    font-weight: 400;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+  }
+
+  .hero-scroll {
+    position: absolute;
+    bottom: 40px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 5;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+  }
+  .scroll-label {
+    font-size: 0.55rem;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    writing-mode: vertical-rl;
+  }
+  .scroll-line {
+    width: 1px;
+    height: 60px;
+    background: linear-gradient(180deg, var(--gold) 0%, transparent 100%);
+    animation: scrollLine 2s ease-in-out infinite;
+  }
+  @keyframes scrollLine {
+    0% { transform: scaleY(0); transform-origin: top; }
+    50% { transform: scaleY(1); transform-origin: top; }
+    51% { transform: scaleY(1); transform-origin: bottom; }
+    100% { transform: scaleY(0); transform-origin: bottom; }
+  }
+
+  /* Decorative petal shapes */
+  .petal {
+    position: absolute;
+    width: 6px;
+    height: 20px;
+    background: var(--gold);
+    opacity: 0;
+    border-radius: 50%;
+    animation: petalFall linear infinite;
+  }
+  @keyframes petalFall {
+    0% { opacity: 0; transform: translateY(-20px) rotate(0deg); }
+    10% { opacity: 0.6; }
+    90% { opacity: 0.3; }
+    100% { opacity: 0; transform: translateY(100vh) rotate(720deg); }
+  }
+
+  /* Hero center line */
+  .hero-divider {
+    position: absolute;
+    left: 50%;
+    top: 0; bottom: 0;
+    width: 1px;
+    background: linear-gradient(180deg, transparent 0%, rgba(201,169,110,0.3) 30%, rgba(201,169,110,0.3) 70%, transparent 100%);
+    z-index: 10;
+  }
+
+  /* ── MARQUEE ── */
+  .marquee-wrap {
+    overflow: hidden;
+    background: var(--gold);
+    padding: 14px 0;
+  }
+  .marquee-inner {
+    display: flex;
+    gap: 0;
+    animation: marquee 30s linear infinite;
+    white-space: nowrap;
+  }
+  .marquee-inner span {
+    font-size: 0.6rem;
+    font-weight: 500;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--obsidian);
+    padding: 0 40px;
+  }
+  .marquee-inner span::after {
+    content: '✦';
+    margin-left: 40px;
+  }
+  @keyframes marquee {
+    0% { transform: translateX(0); }
+    100% { transform: translateX(-50%); }
+  }
+
+  /* ── ABOUT ── */
+  #about {
+    padding: 130px 80px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 80px;
+    align-items: center;
+    background: var(--deep);
+  }
+
+  .about-label {
+    font-size: 0.6rem;
+    font-weight: 400;
+    letter-spacing: 0.35em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 24px;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+  }
+  .about-label::before {
+    content: '';
+    display: block;
+    width: 30px;
+    height: 1px;
+    background: var(--gold);
+  }
+
+  .about-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(2.5rem, 4vw, 4rem);
+    font-weight: 300;
+    line-height: 1.15;
+    margin-bottom: 32px;
+  }
+  .about-title em {
+    font-style: italic;
+    color: var(--gold);
+  }
+
+  .about-text {
+    font-size: 0.85rem;
+    line-height: 2;
+    color: var(--text-muted);
+    margin-bottom: 20px;
+    letter-spacing: 0.03em;
+  }
+
+  .about-stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+    margin-top: 52px;
+    padding-top: 40px;
+    border-top: 1px solid rgba(201,169,110,0.15);
+  }
+
+  .stat-num {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 2.8rem;
+    font-weight: 300;
+    color: var(--gold);
+    line-height: 1;
+    margin-bottom: 6px;
+  }
+  .stat-label {
+    font-size: 0.6rem;
+    font-weight: 400;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+  }
+
+  .about-visual {
+    position: relative;
+    height: 560px;
+  }
+  .about-box {
+    position: absolute;
+    border: 1px solid rgba(201,169,110,0.15);
+    background: var(--taupe);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+  }
+  .about-box-main {
+    width: 80%;
+    height: 80%;
+    top: 0; right: 0;
+    background: linear-gradient(135deg, var(--taupe) 0%, #2e2218 100%);
+  }
+  .about-box-accent {
+    width: 50%;
+    height: 40%;
+    bottom: 0; left: 0;
+    background: linear-gradient(135deg, #1a1208 0%, var(--taupe) 100%);
+    border: 1px solid rgba(201,169,110,0.25);
+  }
+
+  .box-inner-icon {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 6rem;
+    font-weight: 300;
+    color: rgba(201,169,110,0.12);
+    letter-spacing: -0.05em;
+  }
+
+  .about-badge {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 100px;
+    height: 100px;
+    border-radius: 50%;
+    background: var(--gold);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    z-index: 5;
+    box-shadow: 0 0 60px rgba(201,169,110,0.3);
+  }
+  .about-badge .num {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.6rem;
+    font-weight: 400;
+    color: var(--obsidian);
+    line-height: 1;
+  }
+  .about-badge .text {
+    font-size: 0.45rem;
+    font-weight: 500;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: rgba(10,10,10,0.7);
+    text-align: center;
+    margin-top: 2px;
+  }
+
+  /* ── SERVICES ── */
+  #services {
+    padding: 130px 80px;
+    background: var(--obsidian);
+  }
+
+  .section-header {
+    text-align: center;
+    margin-bottom: 80px;
+  }
+
+  .section-eyebrow {
+    font-size: 0.6rem;
+    font-weight: 400;
+    letter-spacing: 0.35em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 20px;
+  }
+
+  .section-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(2.5rem, 4vw, 4rem);
+    font-weight: 300;
+    line-height: 1.1;
+  }
+  .section-title em { font-style: italic; color: var(--gold); }
+
+  .services-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2px;
+  }
+
+  .service-card {
+    background: var(--taupe);
+    padding: 52px 40px;
+    position: relative;
+    overflow: hidden;
+    cursor: pointer;
+    transition: background 0.4s;
+    border: 1px solid rgba(201,169,110,0.08);
+  }
+  .service-card::before {
+    content: '';
+    position: absolute;
+    bottom: 0; left: 0; right: 0;
+    height: 2px;
+    background: var(--gold);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.4s;
+  }
+  .service-card:hover { background: #231f1b; }
+  .service-card:hover::before { transform: scaleX(1); }
+
+  .service-icon {
+    width: 48px;
+    height: 48px;
+    border: 1px solid rgba(201,169,110,0.3);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 28px;
+    font-size: 1.2rem;
+    color: var(--gold);
+    transition: all 0.3s;
+  }
+  .service-card:hover .service-icon {
+    background: var(--gold);
+    color: var(--obsidian);
+  }
+
+  .service-num {
+    position: absolute;
+    top: 24px;
+    right: 28px;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 4rem;
+    font-weight: 300;
+    color: rgba(201,169,110,0.06);
+    line-height: 1;
+    transition: color 0.3s;
+  }
+  .service-card:hover .service-num { color: rgba(201,169,110,0.1); }
+
+  .service-name {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.5rem;
+    font-weight: 400;
+    margin-bottom: 16px;
+    color: var(--ivory);
+    letter-spacing: 0.02em;
+  }
+
+  .service-desc {
+    font-size: 0.78rem;
+    line-height: 1.9;
+    color: var(--text-muted);
+    letter-spacing: 0.02em;
+  }
+
+  .service-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: 28px;
+    font-size: 0.6rem;
+    font-weight: 400;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--gold);
+    text-decoration: none;
+    opacity: 0;
+    transform: translateY(8px);
+    transition: opacity 0.3s, transform 0.3s;
+  }
+  .service-card:hover .service-link { opacity: 1; transform: translateY(0); }
+
+  /* ── SIGNATURE STRIP ── */
+  .signature-strip {
+    padding: 100px 80px;
+    background: var(--taupe);
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 80px;
+    align-items: center;
+  }
+
+  .signature-quote {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(1.8rem, 3vw, 2.8rem);
+    font-weight: 300;
+    font-style: italic;
+    line-height: 1.4;
+    color: var(--gold-pale);
+  }
+  .signature-quote::before {
+    content: '"';
+    font-size: 5rem;
+    line-height: 0.6;
+    display: block;
+    color: rgba(201,169,110,0.25);
+    margin-bottom: 16px;
+  }
+
+  .signature-right {
+    border-left: 1px solid rgba(201,169,110,0.2);
+    padding-left: 60px;
+  }
+
+  .signature-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+  }
+  .signature-list li {
+    display: flex;
+    align-items: flex-start;
+    gap: 20px;
+    font-size: 0.82rem;
+    line-height: 1.7;
+    color: var(--text-muted);
+    letter-spacing: 0.02em;
+  }
+  .signature-list li::before {
+    content: '✦';
+    color: var(--gold);
+    font-size: 0.5rem;
+    margin-top: 6px;
+    flex-shrink: 0;
+  }
+
+  /* ── TREATMENTS ── */
+  #treatments {
+    padding: 130px 80px;
+    background: var(--deep);
+  }
+
+  .treatments-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 24px;
+    margin-top: 60px;
+  }
+
+  .treatment-item {
+    padding: 36px 28px;
+    border: 1px solid rgba(201,169,110,0.1);
+    transition: border-color 0.3s, transform 0.3s;
+    cursor: pointer;
+    background: rgba(201,169,110,0.02);
+  }
+  .treatment-item:hover {
+    border-color: rgba(201,169,110,0.4);
+    transform: translateY(-4px);
+    background: rgba(201,169,110,0.04);
+  }
+
+  .treatment-dot {
+    width: 8px;
+    height: 8px;
+    background: var(--gold);
+    border-radius: 50%;
+    margin-bottom: 20px;
+  }
+
+  .treatment-name {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.2rem;
+    font-weight: 400;
+    margin-bottom: 12px;
+    color: var(--ivory);
+  }
+
+  .treatment-desc {
+    font-size: 0.73rem;
+    line-height: 1.85;
+    color: var(--text-muted);
+  }
+
+  /* ── REVIEWS ── */
+  #reviews {
+    padding: 130px 80px;
+    background: var(--obsidian);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .reviews-bg-text {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 18rem;
+    font-weight: 300;
+    color: rgba(201,169,110,0.03);
+    white-space: nowrap;
+    pointer-events: none;
+    letter-spacing: -0.05em;
+  }
+
+  .reviews-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 32px;
+    margin-top: 60px;
+  }
+
+  .review-card {
+    padding: 40px 36px;
+    border: 1px solid rgba(201,169,110,0.1);
+    background: rgba(20,18,16,0.8);
+    position: relative;
+  }
+
+  .review-stars {
+    color: var(--gold);
+    font-size: 0.7rem;
+    letter-spacing: 3px;
+    margin-bottom: 20px;
+  }
+
+  .review-text {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.05rem;
+    font-weight: 300;
+    font-style: italic;
+    line-height: 1.7;
+    color: var(--ivory-dim);
+    margin-bottom: 24px;
+  }
+
+  .review-author {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .author-avatar {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--gold) 0%, var(--blush) 100%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1rem;
+    color: var(--obsidian);
+    font-weight: 500;
+  }
+  .author-name {
+    font-size: 0.72rem;
+    font-weight: 500;
+    letter-spacing: 0.1em;
+    color: var(--ivory);
+    text-transform: uppercase;
+  }
+  .author-via {
+    font-size: 0.6rem;
+    color: var(--text-muted);
+    letter-spacing: 0.05em;
+    margin-top: 1px;
+  }
+
+  .google-badge {
+    position: absolute;
+    top: 24px;
+    right: 24px;
+    background: rgba(201,169,110,0.1);
+    padding: 4px 10px;
+    font-size: 0.55rem;
+    font-weight: 500;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--gold);
+    border: 1px solid rgba(201,169,110,0.2);
+  }
+
+  /* ── CONTACT ── */
+  #contact {
+    padding: 130px 80px;
+    background: var(--taupe);
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 80px;
+    align-items: start;
+  }
+
+  .contact-info h2 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(2.5rem, 4vw, 4rem);
+    font-weight: 300;
+    line-height: 1.1;
+    margin-bottom: 20px;
+  }
+  .contact-info h2 em { font-style: italic; color: var(--gold); }
+
+  .contact-info .sub {
+    font-size: 0.82rem;
+    line-height: 1.9;
+    color: var(--text-muted);
+    margin-bottom: 52px;
+    max-width: 420px;
+  }
+
+  .contact-details {
+    display: flex;
+    flex-direction: column;
+    gap: 28px;
+  }
+
+  .contact-item {
+    display: flex;
+    gap: 20px;
+    align-items: flex-start;
+  }
+
+  .contact-icon {
+    width: 40px;
+    height: 40px;
+    border: 1px solid rgba(201,169,110,0.25);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--gold);
+    font-size: 0.9rem;
+    flex-shrink: 0;
+  }
+
+  .contact-item-label {
+    font-size: 0.6rem;
+    font-weight: 400;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 4px;
+  }
+  .contact-item-value {
+    font-size: 0.85rem;
+    line-height: 1.6;
+    color: var(--ivory-dim);
+    font-weight: 300;
+  }
+
+  .contact-form {
+    padding: 52px;
+    background: rgba(10,10,10,0.5);
+    border: 1px solid rgba(201,169,110,0.1);
+  }
+
+  .form-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.8rem;
+    font-weight: 300;
+    margin-bottom: 8px;
+  }
+  .form-subtitle {
+    font-size: 0.72rem;
+    color: var(--text-muted);
+    letter-spacing: 0.05em;
+    margin-bottom: 36px;
+  }
+
+  .form-group {
+    margin-bottom: 20px;
+  }
+  .form-group label {
+    display: block;
+    font-size: 0.6rem;
+    font-weight: 400;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    margin-bottom: 8px;
+  }
+  .form-group input,
+  .form-group select,
+  .form-group textarea {
+    width: 100%;
+    background: rgba(255,255,255,0.03);
+    border: 1px solid rgba(201,169,110,0.15);
+    color: var(--ivory);
+    padding: 14px 16px;
+    font-family: 'Jost', sans-serif;
+    font-size: 0.82rem;
+    font-weight: 300;
+    letter-spacing: 0.03em;
+    outline: none;
+    transition: border-color 0.3s;
+    appearance: none;
+  }
+  .form-group input:focus,
+  .form-group select:focus,
+  .form-group textarea:focus {
+    border-color: rgba(201,169,110,0.5);
+  }
+  .form-group textarea { resize: vertical; min-height: 100px; }
+  .form-group select option { background: var(--obsidian); }
+
+  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+
+  .form-submit {
+    width: 100%;
+    background: var(--gold);
+    color: var(--obsidian);
+    border: none;
+    padding: 18px;
+    font-family: 'Jost', sans-serif;
+    font-size: 0.65rem;
+    font-weight: 500;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    cursor: pointer;
+    margin-top: 8px;
+    transition: background 0.3s;
+  }
+  .form-submit:hover { background: var(--gold-light); }
+
+  /* ── HOURS BANNER ── */
+  .hours-banner {
+    background: var(--gold);
+    padding: 20px 80px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 20px;
+  }
+  .hours-title {
+    font-size: 0.6rem;
+    font-weight: 500;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--obsidian);
+    opacity: 0.7;
+  }
+  .hours-items {
+    display: flex;
+    gap: 40px;
+    flex-wrap: wrap;
+  }
+  .hours-item {
+    font-size: 0.75rem;
+    font-weight: 400;
+    color: var(--obsidian);
+    letter-spacing: 0.05em;
+  }
+  .hours-item strong {
+    font-weight: 500;
+  }
+
+  /* ── FOOTER ── */
+  footer {
+    background: #060504;
+    padding: 80px 80px 40px;
+  }
+
+  .footer-top {
+    display: grid;
+    grid-template-columns: 1.5fr 1fr 1fr 1fr;
+    gap: 60px;
+    padding-bottom: 60px;
+    border-bottom: 1px solid rgba(201,169,110,0.1);
+    margin-bottom: 40px;
+  }
+
+  .footer-brand .logo {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.3rem;
+    font-weight: 400;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 20px;
+    display: block;
+  }
+  .footer-brand p {
+    font-size: 0.75rem;
+    line-height: 1.9;
+    color: var(--text-muted);
+    max-width: 280px;
+  }
+
+  .footer-social {
+    display: flex;
+    gap: 12px;
+    margin-top: 28px;
+  }
+  .social-link {
+    width: 36px;
+    height: 36px;
+    border: 1px solid rgba(201,169,110,0.2);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--text-muted);
+    text-decoration: none;
+    font-size: 0.75rem;
+    transition: all 0.3s;
+  }
+  .social-link:hover {
+    border-color: var(--gold);
+    color: var(--gold);
+    background: rgba(201,169,110,0.08);
+  }
+
+  .footer-col h4 {
+    font-size: 0.6rem;
+    font-weight: 500;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 24px;
+  }
+  .footer-col ul { list-style: none; }
+  .footer-col ul li {
+    margin-bottom: 12px;
+  }
+  .footer-col ul li a {
+    font-size: 0.75rem;
+    color: var(--text-muted);
+    text-decoration: none;
+    letter-spacing: 0.03em;
+    transition: color 0.3s;
+  }
+  .footer-col ul li a:hover { color: var(--gold); }
+
+  .footer-bottom {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 16px;
+  }
+  .footer-copy {
+    font-size: 0.65rem;
+    color: rgba(122,110,101,0.5);
+    letter-spacing: 0.05em;
+  }
+  .footer-google {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 0.65rem;
+    color: var(--text-muted);
+    text-decoration: none;
+    transition: color 0.3s;
+  }
+  .footer-google:hover { color: var(--gold); }
+  .footer-google .stars { color: var(--gold); }
+
+  /* ── FLOATING BOOK ── */
+  .float-book {
+    position: fixed;
+    bottom: 32px;
+    right: 32px;
+    z-index: 99;
+    background: var(--gold);
+    color: var(--obsidian);
+    border: none;
+    padding: 16px 28px;
+    font-family: 'Jost', sans-serif;
+    font-size: 0.6rem;
+    font-weight: 500;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    cursor: pointer;
+    box-shadow: 0 8px 40px rgba(201,169,110,0.3);
+    transition: all 0.3s;
+    text-decoration: none;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .float-book:hover {
+    background: var(--gold-light);
+    transform: translateY(-2px);
+    box-shadow: 0 12px 50px rgba(201,169,110,0.4);
+  }
+  .float-book::before {
+    content: '◆';
+    font-size: 0.45rem;
+  }
+
+  /* ── ANIMATIONS ── */
+  .fade-up {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+  }
+  .fade-up.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 1024px) {
+    #hero { grid-template-columns: 1fr; min-height: auto; }
+    .hero-left { padding: 120px 40px 60px; }
+    .hero-right { min-height: 400px; }
+    .hero-divider { display: none; }
+    #about, #contact { grid-template-columns: 1fr; }
+    .about-visual { height: 300px; }
+    .services-grid { grid-template-columns: 1fr 1fr; }
+    .treatments-grid { grid-template-columns: 1fr 1fr; }
+    .reviews-grid { grid-template-columns: 1fr; }
+    .footer-top { grid-template-columns: 1fr 1fr; }
+    nav { padding: 20px 24px; }
+    .nav-links { display: none; }
+    #about, #contact, #services, #treatments, #reviews { padding: 80px 40px; }
+    .signature-strip { grid-template-columns: 1fr; padding: 80px 40px; }
+    .signature-right { border-left: none; border-top: 1px solid rgba(201,169,110,0.2); padding-left: 0; padding-top: 40px; }
+    .hours-banner { padding: 20px 40px; }
+    footer { padding: 60px 40px 32px; }
+  }
+
+  @media (max-width: 640px) {
+    .services-grid, .treatments-grid { grid-template-columns: 1fr; }
+    .footer-top { grid-template-columns: 1fr; }
+    .form-row { grid-template-columns: 1fr; }
+    .hero-title { font-size: 3rem; }
+    .hero-left { padding: 110px 24px 60px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav id="mainNav">
+  <a href="#" class="nav-logo">Glam Luxe Studio</a>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#services">Services</a></li>
+    <li><a href="#treatments">Treatments</a></li>
+    <li><a href="#reviews">Reviews</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <a href="#contact" class="nav-cta">Book Now</a>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-left">
+    <div class="hero-eyebrow">Premier Aesthetic Clinic · Lahore</div>
+    <h1 class="hero-title">
+      Where Beauty<br>Meets <em>Artistry</em>
+    </h1>
+    <p class="hero-desc">
+      A sanctuary of luxury skincare, advanced laser treatments, and bespoke wellness rituals — crafted for those who expect nothing less than excellence.
+    </p>
+    <div class="hero-actions">
+      <a href="#contact" class="btn-primary">Book a Consultation</a>
+      <a href="#services" class="btn-ghost">Explore Services</a>
+    </div>
+  </div>
+
+  <div class="hero-right">
+    <div class="hero-image-wrap">
+      <div class="hero-visual">
+        <div class="hero-gradient-orb orb-1"></div>
+        <div class="hero-gradient-orb orb-2"></div>
+        <div class="hero-gradient-orb orb-3"></div>
+
+        <!-- Floating petals -->
+        <script>
+          document.addEventListener('DOMContentLoaded', () => {
+            const visual = document.querySelector('.hero-visual');
+            for(let i = 0; i < 18; i++) {
+              const p = document.createElement('div');
+              p.className = 'petal';
+              p.style.left = Math.random() * 100 + '%';
+              p.style.animationDuration = (6 + Math.random() * 10) + 's';
+              p.style.animationDelay = (Math.random() * 10) + 's';
+              p.style.transform = `rotate(${Math.random() * 360}deg)`;
+              p.style.opacity = Math.random() * 0.5;
+              p.style.width = (3 + Math.random() * 5) + 'px';
+              p.style.height = (12 + Math.random() * 16) + 'px';
+              visual.appendChild(p);
+            }
+          });
+        </script>
+
+        <!-- Center composition text -->
+        <div style="position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);text-align:center;z-index:2;">
+          <div style="font-family:'Cormorant Garamond',serif;font-size:6rem;font-weight:300;color:rgba(201,169,110,0.08);line-height:1;letter-spacing:-0.05em;">GLS</div>
+          <div style="width:80px;height:1px;background:rgba(201,169,110,0.2);margin:0 auto 24px;"></div>
+          <div style="font-size:0.55rem;letter-spacing:0.4em;text-transform:uppercase;color:rgba(201,169,110,0.3);">Est. Lahore</div>
+        </div>
+
+      </div>
+    </div>
+
+    <div class="hero-clinic-card">
+      <div class="clinic-rating">4.9</div>
+      <div class="clinic-stars">★★★★★</div>
+      <div class="clinic-reviews">55 Verified Google Reviews</div>
+    </div>
+  </div>
+
+  <div class="hero-divider"></div>
+
+  <div class="hero-scroll">
+    <div class="scroll-line"></div>
+    <div class="scroll-label">Scroll</div>
+  </div>
+</section>
+
+<!-- MARQUEE -->
+<div class="marquee-wrap">
+  <div class="marquee-inner">
+    <span>Luxury Facials</span>
+    <span>Laser Treatments</span>
+    <span>Semi-Permanent Makeup</span>
+    <span>Skin Rejuvenation</span>
+    <span>Hair Care</span>
+    <span>Spa Rituals</span>
+    <span>Premium Cosmetics</span>
+    <span>Laser Hair Removal</span>
+    <!-- duplicate for seamless loop -->
+    <span>Luxury Facials</span>
+    <span>Laser Treatments</span>
+    <span>Semi-Permanent Makeup</span>
+    <span>Skin Rejuvenation</span>
+    <span>Hair Care</span>
+    <span>Spa Rituals</span>
+    <span>Premium Cosmetics</span>
+    <span>Laser Hair Removal</span>
+  </div>
+</div>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="fade-up">
+    <div class="about-label">Our Story</div>
+    <h2 class="about-title">A Premier Studio<br><em>Reimagined</em></h2>
+    <p class="about-text">
+      Glam Luxe Studio was born from a singular vision: to create a sanctuary where science meets sophistication, and where every client leaves transformed. Nestled in the heart of Model Town, Lahore, we've become the city's most trusted name in luxury aesthetics.
+    </p>
+    <p class="about-text">
+      Our state-of-the-art clinic brings together the finest cosmetic technologies, premium imported skincare, and a team of highly trained specialists dedicated to revealing your most radiant self.
+    </p>
+
+    <div class="about-stats">
+      <div>
+        <div class="stat-num">4.9</div>
+        <div class="stat-label">Google Rating</div>
+      </div>
+      <div>
+        <div class="stat-num">55+</div>
+        <div class="stat-label">Verified Reviews</div>
+      </div>
+      <div>
+        <div class="stat-num">∞</div>
+        <div class="stat-label">Transformations</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="about-visual fade-up">
+    <div class="about-box about-box-main">
+      <div class="box-inner-icon">✦</div>
+    </div>
+    <div class="about-box about-box-accent">
+      <div style="text-align:center;padding:20px;">
+        <div style="font-family:'Cormorant Garamond',serif;font-size:1.1rem;font-weight:300;color:rgba(201,169,110,0.5);letter-spacing:0.1em;">Model Town</div>
+        <div style="font-size:0.55rem;letter-spacing:0.2em;text-transform:uppercase;color:var(--text-muted);margin-top:4px;">Lahore, Pakistan</div>
+      </div>
+    </div>
+    <div class="about-badge">
+      <div class="num">★ 4.9</div>
+      <div class="text">Google<br>Rated</div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section id="services">
+  <div class="section-header fade-up">
+    <div class="section-eyebrow">What We Offer</div>
+    <h2 class="section-title">Our <em>Signature</em> Services</h2>
+  </div>
+
+  <div class="services-grid">
+    <div class="service-card fade-up">
+      <div class="service-num">01</div>
+      <div class="service-icon">✦</div>
+      <h3 class="service-name">Luxury Facials</h3>
+      <p class="service-desc">Bespoke facial treatments using premium cosmeceutical formulations. Each session is tailored to your unique skin profile for maximum luminosity and rejuvenation.</p>
+      <a href="#contact" class="service-link">Book Treatment →</a>
+    </div>
+
+    <div class="service-card fade-up">
+      <div class="service-num">02</div>
+      <div class="service-icon">⚡</div>
+      <h3 class="service-name">Laser Treatments</h3>
+      <p class="service-desc">Advanced laser technology for hair removal, skin resurfacing, pigmentation correction, and anti-aging. Safe, effective, and lasting results with state-of-the-art equipment.</p>
+      <a href="#contact" class="service-link">Book Treatment →</a>
+    </div>
+
+    <div class="service-card fade-up">
+      <div class="service-num">03</div>
+      <div class="service-icon">◈</div>
+      <h3 class="service-name">Semi-Permanent Makeup</h3>
+      <p class="service-desc">Artfully crafted microblading, ombre brows, lip blush, and eyeliner. Wake up effortlessly beautiful with long-lasting precision makeup by our certified artists.</p>
+      <a href="#contact" class="service-link">Book Treatment →</a>
+    </div>
+
+    <div class="service-card fade-up">
+      <div class="service-num">04</div>
+      <div class="service-icon">❋</div>
+      <h3 class="service-name">Skin Rejuvenation</h3>
+      <p class="service-desc">From chemical peels to hydra facials, our rejuvenation protocols are designed to reverse the signs of aging and restore youthful radiance from within.</p>
+      <a href="#contact" class="service-link">Book Treatment →</a>
+    </div>
+
+    <div class="service-card fade-up">
+      <div class="service-num">05</div>
+      <div class="service-icon">♾</div>
+      <h3 class="service-name">Hair Salon & Care</h3>
+      <p class="service-desc">Premium hair treatments, styling, coloring, and keratin therapy using professional-grade products. Leave with hair that turns heads at every angle.</p>
+      <a href="#contact" class="service-link">Book Treatment →</a>
+    </div>
+
+    <div class="service-card fade-up">
+      <div class="service-num">06</div>
+      <div class="service-icon">◯</div>
+      <h3 class="service-name">Spa & Wellness</h3>
+      <p class="service-desc">Immersive spa experiences including body wraps, deep-tissue massage, and aromatherapy rituals. A complete escape from the everyday into pure indulgence.</p>
+      <a href="#contact" class="service-link">Book Treatment →</a>
+    </div>
+  </div>
+</section>
+
+<!-- SIGNATURE STRIP -->
+<div class="signature-strip">
+  <div class="fade-up">
+    <blockquote class="signature-quote">
+      Enhance your natural beauty and promote skin rejuvenation through the art of luxury aesthetics.
+    </blockquote>
+  </div>
+  <div class="signature-right fade-up">
+    <ul class="signature-list">
+      <li>State-of-the-art health and beauty studio equipped with the latest aesthetic technologies</li>
+      <li>Premium quality cosmetics, skincare, and haircare products sourced from around the world</li>
+      <li>A team of certified specialists with expertise in advanced skin and laser treatments</li>
+      <li>A serene, luxurious environment designed for total relaxation and transformation</li>
+      <li>Personalized consultations and treatment plans tailored to your unique needs</li>
+    </ul>
+  </div>
+</div>
+
+<!-- TREATMENTS -->
+<section id="treatments">
+  <div class="section-header fade-up">
+    <div class="section-eyebrow">The Full Menu</div>
+    <h2 class="section-title">All <em>Treatments</em></h2>
+  </div>
+
+  <div class="treatments-grid">
+    <div class="treatment-item fade-up">
+      <div class="treatment-dot"></div>
+      <h4 class="treatment-name">HydraFacial MD</h4>
+      <p class="treatment-desc">Deep cleansing, exfoliation, and hydration in a single session for instantly glowing skin.</p>
+    </div>
+    <div class="treatment-item fade-up">
+      <div class="treatment-dot"></div>
+      <h4 class="treatment-name">Laser Hair Removal</h4>
+      <p class="treatment-desc">Permanent hair reduction using advanced diode laser technology for all skin types.</p>
+    </div>
+    <div class="treatment-item fade-up">
+      <div class="treatment-dot"></div>
+      <h4 class="treatment-name">Microblading Brows</h4>
+      <p class="treatment-desc">Hair-stroke technique for natural, fuller-looking brows that last 12–18 months.</p>
+    </div>
+    <div class="treatment-item fade-up">
+      <div class="treatment-dot"></div>
+      <h4 class="treatment-name">Chemical Peels</h4>
+      <p class="treatment-desc">Medical-grade peels to resurface, brighten, and correct skin tone and texture.</p>
+    </div>
+    <div class="treatment-item fade-up">
+      <div class="treatment-dot"></div>
+      <h4 class="treatment-name">Lip Blush & Liner</h4>
+      <p class="treatment-desc">Semi-permanent lip color for a naturally flushed, defined look around the clock.</p>
+    </div>
+    <div class="treatment-item fade-up">
+      <div class="treatment-dot"></div>
+      <h4 class="treatment-name">Skin Brightening</h4>
+      <p class="treatment-desc">Targeted brightening treatments to fade dark spots and reveal an even, luminous complexion.</p>
+    </div>
+    <div class="treatment-item fade-up">
+      <div class="treatment-dot"></div>
+      <h4 class="treatment-name">Keratin Hair Therapy</h4>
+      <p class="treatment-desc">Frizz-eliminating, smoothing treatments that restore shine and manageability to hair.</p>
+    </div>
+    <div class="treatment-item fade-up">
+      <div class="treatment-dot"></div>
+      <h4 class="treatment-name">Ombre Powder Brows</h4>
+      <p class="treatment-desc">Soft, powdered brow effect that mimics the look of perfectly filled-in brows.</p>
+    </div>
+  </div>
+</section>
+
+<!-- REVIEWS -->
+<section id="reviews">
+  <div class="reviews-bg-text">4.9</div>
+  <div class="section-header fade-up" style="position:relative;z-index:2;">
+    <div class="section-eyebrow">Client Stories</div>
+    <h2 class="section-title">What Our Clients <em>Say</em></h2>
+  </div>
+
+  <div class="reviews-grid" style="position:relative;z-index:2;">
+    <div class="review-card fade-up">
+      <div class="google-badge">Google</div>
+      <div class="review-stars">★★★★★</div>
+      <p class="review-text">The most luxurious skincare experience I've had in Lahore. The team is incredibly knowledgeable and the results speak for themselves. My skin has never looked better.</p>
+      <div class="review-author">
+        <div class="author-avatar">S</div>
+        <div>
+          <div class="author-name">Sara A.</div>
+          <div class="author-via">Google Review</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="review-card fade-up">
+      <div class="google-badge">Google</div>
+      <div class="review-stars">★★★★★</div>
+      <p class="review-text">Got my brows done here and I couldn't be happier. The artist was meticulous and took time to understand exactly what I wanted. Absolutely worth every penny.</p>
+      <div class="review-author">
+        <div class="author-avatar">M</div>
+        <div>
+          <div class="author-name">Maria K.</div>
+          <div class="author-via">Google Review</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="review-card fade-up">
+      <div class="google-badge">Google</div>
+      <div class="review-stars">★★★★★</div>
+      <p class="review-text">I've been coming here for laser treatments for months now and the difference is remarkable. Professional, clean, and genuinely caring staff. Highly recommend to everyone.</p>
+      <div class="review-author">
+        <div class="author-avatar">F</div>
+        <div>
+          <div class="author-name">Fatima R.</div>
+          <div class="author-via">Google Review</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div style="text-align:center;margin-top:52px;position:relative;z-index:2;" class="fade-up">
+    <a href="https://www.google.com/search?q=Glam+Luxe+Studio+Reviews" target="_blank" class="btn-primary">Read All 55 Reviews on Google</a>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="contact-info fade-up">
+    <div class="about-label">Visit Us</div>
+    <h2><em>Reserve</em> Your<br>Experience</h2>
+    <p class="sub">Step into a world of refined beauty. Book your private consultation and let our specialists design a treatment journey that's uniquely yours.</p>
+
+    <div class="contact-details">
+      <div class="contact-item">
+        <div class="contact-icon">📍</div>
+        <div>
+          <div class="contact-item-label">Location</div>
+          <div class="contact-item-value">31, 32 Bank Square Market, Block C<br>Model Town, Lahore, 54700</div>
+        </div>
+      </div>
+      <div class="contact-item">
+        <div class="contact-icon">📞</div>
+        <div>
+          <div class="contact-item-label">Phone & WhatsApp</div>
+          <div class="contact-item-value">0310 4099058</div>
+        </div>
+      </div>
+      <div class="contact-item">
+        <div class="contact-icon">🕐</div>
+        <div>
+          <div class="contact-item-label">Hours</div>
+          <div class="contact-item-value">Monday – Saturday: 3 PM – 10 PM<br>Sunday: By Appointment</div>
+        </div>
+      </div>
+      <div class="contact-item">
+        <div class="contact-icon">📸</div>
+        <div>
+          <div class="contact-item-label">Follow Us</div>
+          <div class="contact-item-value"><a href="https://www.instagram.com/glamluxestudiolahore" target="_blank" style="color:var(--gold);text-decoration:none;">@glamluxestudiolahore</a></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="contact-form fade-up">
+    <h3 class="form-title">Book a Consultation</h3>
+    <p class="form-subtitle">We'll confirm your appointment within 24 hours</p>
+
+    <div class="form-row">
+      <div class="form-group">
+        <label>First Name</label>
+        <input type="text" placeholder="Your name">
+      </div>
+      <div class="form-group">
+        <label>Phone / WhatsApp</label>
+        <input type="tel" placeholder="03XX XXXXXXX">
+      </div>
+    </div>
+
+    <div class="form-group">
+      <label>Service of Interest</label>
+      <select>
+        <option value="">Select a service…</option>
+        <option>Luxury Facial</option>
+        <option>Laser Hair Removal</option>
+        <option>Semi-Permanent Makeup / Brows</option>
+        <option>Skin Rejuvenation</option>
+        <option>Hair Salon Services</option>
+        <option>Spa & Wellness</option>
+        <option>Other / General Consultation</option>
+      </select>
+    </div>
+
+    <div class="form-group">
+      <label>Preferred Date & Time</label>
+      <input type="text" placeholder="e.g. Wednesday after 5 PM">
+    </div>
+
+    <div class="form-group">
+      <label>Message (Optional)</label>
+      <textarea placeholder="Tell us a little about your skin concerns or goals…"></textarea>
+    </div>
+
+    <button class="form-submit">Send Booking Request</button>
+  </div>
+</section>
+
+<!-- HOURS BANNER -->
+<div class="hours-banner">
+  <div class="hours-title">Studio Hours</div>
+  <div class="hours-items">
+    <div class="hours-item"><strong>Mon – Sat</strong> &nbsp;3:00 PM – 10:00 PM</div>
+    <div class="hours-item"><strong>Sunday</strong> &nbsp;By Appointment</div>
+  </div>
+  <a href="tel:03104099058" style="background:var(--obsidian);color:var(--gold);padding:12px 28px;font-family:'Jost',sans-serif;font-size:0.62rem;font-weight:500;letter-spacing:0.2em;text-transform:uppercase;text-decoration:none;">Call Now</a>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-top">
+    <div class="footer-brand">
+      <span class="logo">Glam Luxe Studio</span>
+      <p>A premier skincare, hair salon and spa renowned for premium quality cosmetics, hair care, and skincare. Your trusted luxury aesthetic clinic in Lahore, Pakistan.</p>
+      <div class="footer-social">
+        <a href="https://www.instagram.com/glamluxestudiolahore" target="_blank" class="social-link" title="Instagram">✦</a>
+        <a href="https://www.google.com/search?q=Glam+Luxe+Studio+Reviews" target="_blank" class="social-link" title="Google">G</a>
+        <a href="tel:03104099058" class="social-link" title="Call">☎</a>
+      </div>
+    </div>
+
+    <div class="footer-col">
+      <h4>Services</h4>
+      <ul>
+        <li><a href="#services">Luxury Facials</a></li>
+        <li><a href="#services">Laser Treatments</a></li>
+        <li><a href="#services">Semi-Permanent Makeup</a></li>
+        <li><a href="#services">Skin Rejuvenation</a></li>
+        <li><a href="#services">Hair Salon & Care</a></li>
+        <li><a href="#services">Spa & Wellness</a></li>
+      </ul>
+    </div>
+
+    <div class="footer-col">
+      <h4>Treatments</h4>
+      <ul>
+        <li><a href="#treatments">HydraFacial MD</a></li>
+        <li><a href="#treatments">Laser Hair Removal</a></li>
+        <li><a href="#treatments">Microblading Brows</a></li>
+        <li><a href="#treatments">Chemical Peels</a></li>
+        <li><a href="#treatments">Lip Blush & Liner</a></li>
+        <li><a href="#treatments">Keratin Therapy</a></li>
+      </ul>
+    </div>
+
+    <div class="footer-col">
+      <h4>Visit</h4>
+      <ul>
+        <li><a href="#contact">Book Consultation</a></li>
+        <li><a href="tel:03104099058">0310 4099058</a></li>
+        <li><a href="https://www.instagram.com/glamluxestudiolahore" target="_blank">Instagram</a></li>
+        <li><a href="https://www.google.com/search?q=Glam+Luxe+Studio+Reviews" target="_blank">Google Reviews</a></li>
+        <li><a href="#about">About Us</a></li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="footer-bottom">
+    <p class="footer-copy">© 2025 Glam Luxe Studio. All rights reserved. · Bank Square Market, Model Town, Lahore</p>
+    <a href="https://www.google.com/search?q=Glam+Luxe+Studio+Reviews" target="_blank" class="footer-google">
+      <span class="stars">★★★★★</span> 4.9 · 55 Google Reviews
+    </a>
+  </div>
+</footer>
+
+<!-- FLOATING BOOK BUTTON -->
+<a href="#contact" class="float-book">Book Now</a>
+
+<script>
+  // Scroll nav
+  window.addEventListener('scroll', () => {
+    document.getElementById('mainNav').classList.toggle('scrolled', window.scrollY > 50);
+  });
+
+  // Fade-up intersection observer
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.12 });
+
+  document.querySelectorAll('.fade-up').forEach(el => observer.observe(el));
+
+  // Staggered service cards
+  document.querySelectorAll('.service-card').forEach((card, i) => {
+    card.style.transitionDelay = (i * 0.08) + 's';
+  });
+  document.querySelectorAll('.treatment-item').forEach((item, i) => {
+    item.style.transitionDelay = (i * 0.06) + 's';
+  });
+
+  // Form submit
+  document.querySelector('.form-submit').addEventListener('click', () => {
+    const btn = document.querySelector('.form-submit');
+    btn.textContent = '✦ Request Sent — We\'ll Be in Touch!';
+    btn.style.background = '#2a6040';
+    btn.style.color = '#b8ecd0';
+    setTimeout(() => {
+      btn.textContent = 'Send Booking Request';
+      btn.style.background = '';
+      btn.style.color = '';
+    }, 4000);
+  });
+</script>
+
+</body>
+</html>
